@@ -37,7 +37,8 @@ def get_json(url: str, params: dict, tentativas: int = 8):
         time.sleep(0.5)
         try:
             r = requests.get(url, params=params, timeout=60)
-        except requests.RequestException:
+        except requests.RequestException as e:
+            print(f"PNCP sem resposta ({type(e).__name__}); tentando de novo", file=sys.stderr)
             time.sleep(10 * (i + 1))
             continue
         if r.status_code == 204:  # sem resultados
@@ -47,7 +48,7 @@ def get_json(url: str, params: dict, tentativas: int = 8):
         espera = int(r.headers.get("Retry-After", "0") or 0) or min(15 * (i + 1), 90)
         print(f"PNCP respondeu {r.status_code}; esperando {espera}s", file=sys.stderr)
         time.sleep(espera)
-    r.raise_for_status()
+    raise RuntimeError(f"PNCP não respondeu depois de {tentativas} tentativas: {url}")
 
 
 def buscar_abertas(uf: str, modalidade: int, data_final: str):
@@ -250,8 +251,11 @@ def main():
     cache = {}
     for uf in sorted({uf for cl in clientes for uf in cl["ufs"]}):
         for m in MODALIDADES:
-            for c in buscar_abertas(uf, m, data_final):
-                cache[c["numeroControlePNCP"]] = c
+            try:
+                for c in buscar_abertas(uf, m, data_final):
+                    cache[c["numeroControlePNCP"]] = c
+            except RuntimeError as e:  # um estado fora do ar não derruba o dia inteiro
+                print(f"AVISO: {uf} modalidade {m} ficou incompleto: {e}", file=sys.stderr)
     print(f"{len(cache)} editais abertos lidos do PNCP", file=sys.stderr)
 
     Path(args.saida).mkdir(exist_ok=True)
