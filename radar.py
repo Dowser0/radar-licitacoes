@@ -31,14 +31,22 @@ def normalizar(txt: str) -> str:
     return txt.lower()
 
 
-def get_json(url: str, params: dict, tentativas: int = 4):
+def get_json(url: str, params: dict, tentativas: int = 8):
+    """GET no PNCP com calma: o portal limita pedidos por minuto (erro 429)."""
     for i in range(tentativas):
-        r = requests.get(url, params=params, timeout=60)
+        time.sleep(0.5)
+        try:
+            r = requests.get(url, params=params, timeout=60)
+        except requests.RequestException:
+            time.sleep(10 * (i + 1))
+            continue
         if r.status_code == 204:  # sem resultados
             return None
         if r.status_code == 200:
             return r.json()
-        time.sleep(2 ** i)
+        espera = int(r.headers.get("Retry-After", "0") or 0) or min(15 * (i + 1), 90)
+        print(f"PNCP respondeu {r.status_code}; esperando {espera}s", file=sys.stderr)
+        time.sleep(espera)
     r.raise_for_status()
 
 
