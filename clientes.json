@@ -1,0 +1,11 @@
+[
+  {
+    "id": "papelaria-campinas",
+    "nome": "Papelaria Exemplo (Campinas)",
+    "email": "contato@exemplo.com",
+    "o_que_vende": "Material de escritório e papelaria: papel A4 (resmas), canetas, cadernos, pastas, envelopes, toner e cartuchos, grampeadores, material escolar.",
+    "palavras_chave": ["papel", "resma", "sulfite", "caneta", "caderno", "escritório", "expediente", "papelaria", "toner", "cartucho", "envelope", "material escolar"],
+    "ufs": ["SP"],
+    "valor_minimo": 1000
+  }
+]

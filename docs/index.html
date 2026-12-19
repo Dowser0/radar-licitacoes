@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar de Licitações</title>
+<meta name="claude:search" content="Página de venda de um serviço que avisa pequenas empresas sobre licitações públicas abertas. Mostra um exemplo de alerta por e-mail, como funciona, o preço mensal e um formulário de cadastro. Parece uma landing page de produto SaaS com faixa azul e destaques em laranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:#4fb3e8;--sky2:light-dark(#4fb3e8,#123a5c);--or:#ff7a1a;--mute:light-dark(#4a5b70,#9fb0c4);--card:light-dark(#fff,#10233a);--line:light-dark(#d9e3ee,#22405e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--sky2);color:light-dark(#10223a,#e8eef6)}
+nav b{font-family:Outfit,sans-serif;font-size:22px}
+nav div{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:var(--or);color:#1a0d00;font-weight:600;text-decoration:none;border:0;border-radius:10px;padding:13px 22px;font-size:16px;min-height:44px;cursor:pointer}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero{background:var(--sky2);color:light-dark(#10223a,#e8eef6)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em}
+.mail{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 18px 40px rgba(16,34,58,.25);overflow:hidden}
+.mail header{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.mail header strong{display:block;color:var(--ink);font-size:16px}
+.alert{padding:14px 18px;border-bottom:1px solid var(--line)}
+.alert:last-child{border:0}
+.alert h3{font-size:17px;margin:0 0 4px}
+.alert p{margin:0 0 8px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.tags span{background:light-dark(#eef6fc,#17324f);border-radius:6px;padding:3px 8px}
+.tags .v{background:var(--or);color:#1a0d00;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px}
+.steps div{border-top:4px solid var(--sky);padding-top:14px}
+.steps b{font-family:Outfit,sans-serif;font-size:40px;color:var(--sky);display:block;line-height:1}
+.price{background:var(--ink);color:var(--bg)}
+.price .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.big{font-family:Outfit,sans-serif;font-size:clamp(48px,8vw,80px);line-height:1;color:var(--or)}
+.price ul{margin:0;padding-left:20px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;max-width:860px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.w{grid-column:1/-1}
+input,textarea,select{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+small{font-weight:400;color:var(--mute)}
+#ok{display:none;grid-column:1/-1;background:light-dark(#eef6fc,#17324f);border-left:4px solid var(--sky);padding:14px 16px;border-radius:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:760px){.hero .in,.price .in{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><b>Radar de Licitações</b><div><a href="#como">Como funciona</a><a href="#preco">Preço</a><a href="#cadastro">Cadastro</a></div></nav>
+
+<section class="band hero"><div class="in">
+  <div>
+    <h1>As licitações certas para a sua empresa, todo dia no seu e-mail</h1>
+    <p class="lead">Prefeituras, hospitais e órgãos públicos publicam milhares de compras por dia. O Radar lê todas no portal oficial do governo (PNCP) e te manda só as que combinam com o que você vende, já resumidas: quem compra, o quê, quanto e até quando.</p>
+    <a class="btn" href="#cadastro">Testar 7 dias grátis</a>
+  </div>
+  <div class="mail">
+    <header><strong>18 licitações abertas para a sua papelaria</strong>Radar de Licitações · hoje, 7:00</header>
+    <div id="alerts"></div>
+  </div>
+</div></section>
+
+<section class="band" id="como"><div class="in">
+  <h2>Você diz o que vende. O Radar faz o resto.</h2>
+  <div class="steps">
+    <div><b>1</b><h3>Cadastre sua empresa</h3>Conte o que você vende e em quais estados atende. Leva 2 minutos.</div>
+    <div><b>2</b><h3>O robô lê tudo, todo dia</h3>Pregões e dispensas novos do Portal Nacional de Contratações Públicas, sem você abrir nenhum site.</div>
+    <div><b>3</b><h3>A IA separa o que serve</h3>Ela descarta o que não tem a ver com o seu negócio, como "papel higiênico" para quem vende papel A4.</div>
+    <div><b>4</b><h3>Você recebe o resumo</h3>Órgão, cidade, itens, quantidades, valor estimado, prazo e o link do edital.</div>
+  </div>
+</div></section>
+
+<section class="band price" id="preco"><div class="in">
+  <div><div class="big">R$ 97<span style="font-size:.35em">/mês</span></div><p>Sem fidelidade, sem falar com vendedor. Cancele quando quiser.</p></div>
+  <ul>
+    <li>Alertas diários por e-mail</li>
+    <li>Até 3 estados e 1 ramo de atividade</li>
+    <li>Resumo feito por IA com itens e valores</li>
+    <li>7 dias grátis para testar</li>
+  </ul>
+</div></section>
+
+<section class="band" id="cadastro"><div class="in">
+  <h2>Comece o teste grátis</h2>
+  <p>Você recebe o primeiro alerta já na manhã seguinte.</p>
+  <form id="f" novalidate>
+    <label>Nome da empresa<input id="empresa" name="empresa" required autocomplete="organization"></label>
+    <label>Seu nome<input id="nome" name="nome" required autocomplete="name"></label>
+    <label>E-mail para receber os alertas<input id="email" name="email" type="email" required autocomplete="email"></label>
+    <label>WhatsApp <small>(opcional)</small><input id="whats" name="whatsapp" type="tel" autocomplete="tel"></label>
+    <label class="w">O que a sua empresa vende?<small>Quanto mais detalhe, melhor o filtro. Ex.: papel A4, canetas, toner, material escolar.</small><textarea id="vende" name="vende" required></textarea></label>
+    <label>Estados que você atende<small>Ex.: SP, MG, PR</small><input id="ufs" name="ufs" required></label>
+    <label>Valor mínimo da compra <small>(opcional)</small><input id="minimo" name="minimo" inputmode="numeric" placeholder="R$ 1.000"></label>
+    <div><button class="btn" type="submit">Quero receber os alertas</button></div>
+    <div id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="in">Radar de Licitações. Os dados vêm do Portal Nacional de Contratações Públicas (pncp.gov.br), que é público. Não somos ligados ao governo.</div></footer>
+
+<script>
+{
+  // Para onde o cadastro vai. Vazio = modo de demonstração (não envia nada).
+  const ENVIO = '';
+  const ex = [
+    ['Prefeitura de Itatiba (SP)', 'Papel A4 e A3 com entrega parcelada: 3.950 resmas de A4 e 380 de A3.', 'R$ 129.314,60', 'até 25/01'],
+    ['Unicamp (Campinas, SP)', 'Material de escritório: 17.600 canetas azuis, 9.300 fitas crepe, 3.500 caixas-arquivo.', 'valor não informado', 'até 18/01'],
+    ['Prefeitura de Tatuí (SP)', 'Toner e tinta para impressoras das escolas e secretarias.', 'R$ 398.297,75', 'até 23/12']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('alerts').innerHTML = ex.map(([o,t,v,d]) =>
+    `<div class="alert"><h3>${esc(o)}</h3><p>${esc(t)}</p><div class="tags"><span class="v">${esc(v)}</span><span>Propostas ${esc(d)}</span><span>Ver edital</span></div></div>`
+  ).join('') + '<div class="alert note">Licitações reais abertas em dezembro de 2026, achadas pelo Radar para uma papelaria de exemplo.</div>';
+
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const falta = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !i.checkValidity()));
+    if (falta) { ok.style.display = 'block'; ok.textContent = 'Preencha: ' + falta.closest('label').firstChild.textContent.trim(); falta.focus(); return; }
+    const dados = Object.fromEntries(new FormData(f));
+    ok.style.display = 'block';
+    if (!ENVIO) { ok.textContent = 'Modo de demonstração: o cadastro ainda não está ligado, nada foi enviado.'; return; }
+    try {
+      await fetch(ENVIO, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(dados) });
+      ok.textContent = 'Pronto! Seu primeiro alerta chega amanhã de manhã em ' + dados.email + '.';
+      f.reset();
+    } catch { ok.textContent = 'Não consegui enviar agora. Tente de novo em alguns minutos.'; }
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
