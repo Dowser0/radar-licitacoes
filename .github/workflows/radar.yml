@@ -3,7 +3,11 @@ name: Radar diário
 on:
   schedule:
     - cron: "0 9 * * *"   # todo dia às 06:00 (horário de Brasília)
-  workflow_dispatch: {}   # botão "Run workflow" para rodar na mão
+  workflow_dispatch:      # botão "Run workflow" para rodar na mão
+    inputs:
+      dias:
+        description: "Buscar editais publicados nos últimos N dias"
+        default: "1"
 
 jobs:
   radar:
@@ -15,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python radar.py --dias 1 --saida saida
+      - run: python radar.py --dias ${{ inputs.dias || 1 }} --saida saida
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
